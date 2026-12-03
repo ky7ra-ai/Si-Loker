@@ -1,0 +1,9 @@
+{
+  "appId": "id.siloker.app",
+  "appName": "Si-Loker",
+  "webDir": "www",
+  "backgroundColor": "#0a0f2e",
+  "server": {
+    "androidScheme": "https"
+  }
+}
