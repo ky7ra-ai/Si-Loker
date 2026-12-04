@@ -2,8 +2,13 @@
   "appId": "id.siloker.app",
   "appName": "Si-Loker",
   "webDir": "www",
-  "backgroundColor": "#0a0f2e",
+  "backgroundColor": "#eaf3ff",
   "server": {
     "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
   }
 }

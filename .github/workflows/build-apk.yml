@@ -1,6 +1,6 @@
 name: Build APK
 
-# - Push tag "v*" (mis. v0.1.0)  -> build APK + buat GitHub Release otomatis
+# - Push tag "v*" (mis. v0.2.0)  -> build APK + buat GitHub Release otomatis
 # - Jalankan manual (Actions > Build APK > Run workflow) -> build APK + buat Release
 #   dengan tag yang Anda isi (kosongkan untuk hanya build; APK tersedia di Artifacts)
 
@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Tag rilis (mis. v0.1.0). Kosongkan untuk hanya build tanpa rilis.'
+        description: 'Tag rilis (mis. v0.2.0). Kosongkan untuk hanya build tanpa rilis.'
         required: false
-        default: 'v0.1.0'
+        default: 'v0.2.0'
         type: string
 
 permissions:
@@ -37,6 +37,9 @@ jobs:
       - name: Pasang dependensi
         run: npm install --no-audit --no-fund
 
+      - name: Tes logika inti
+        run: npm test
+
       - name: Validasi data lowongan
         run: npm run validate
 
@@ -45,6 +48,9 @@ jobs:
 
       - name: Buat proyek Android
         run: npx cap add android
+
+      - name: Pasang patch Android (izin lokasi, plugin GPS, ikon)
+        run: node scripts/android-patch.mjs
 
       - name: Sinkronkan aset ke Android
         run: npx cap sync android

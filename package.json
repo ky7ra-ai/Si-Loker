@@ -1,19 +1,23 @@
 {
   "name": "si-loker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Si-Loker: cari lowongan kerja di peta berdasarkan lokasi GPS atau daerah pilihan.",
+  "description": "Si-Loker: cari lowongan kerja di peta dari banyak sumber, dicocokkan dengan profil dan keahlianmu.",
   "scripts": {
     "validate": "node scripts/validate-jobs.mjs",
     "prepare:www": "node scripts/prepare-www.mjs",
     "android:add": "cap add android",
-    "android:sync": "npm run prepare:www && cap sync android"
+    "android:sync": "npm run prepare:www && node scripts/android-patch.mjs && cap sync android",
+    "test": "node scripts/test-core.mjs",
+    "android:patch": "node scripts/android-patch.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
     "@capacitor/browser": "^6.0.0",
     "@capacitor/core": "^6.2.0",
     "@capacitor/geolocation": "^6.1.0",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/share": "^6.0.0",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3"
   },

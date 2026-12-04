@@ -3,97 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0f2e">
+  <meta name="theme-color" content="#eaf3ff">
+  <meta name="color-scheme" content="light">
   <title>Si-Loker</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <div id="app">
 
-    <!-- Bar atas -->
-    <header id="hud">
-      <div class="hud-row">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+    <!-- Layar sambutan -->
+    <section id="splash" class="splash" hidden></section>
+
+    <main id="views">
+      <!-- Beranda -->
+      <section id="v-home" class="view on">
+        <header class="top">
+          <button class="avatar" id="avatar" data-act="go" data-tab="me" aria-label="Profil saya">?</button>
+          <button class="loc" data-act="open-location" aria-label="Ubah lokasi">
+            <small>Lokasi Saya <span id="locChev"></span></small>
+            <b><span id="locPin"></span><span id="locName">Pilih lokasi</span></b>
+          </button>
+          <button class="iconbtn" id="bell" data-act="go" data-tab="match" aria-label="Lowongan cocok"><span id="bellIc"></span><i class="dot" id="bellDot" hidden></i></button>
+        </header>
+        <form class="search" id="searchForm" autocomplete="off">
+          <span id="searchIc"></span>
+          <input id="q" type="search" enterkeyhint="search" placeholder="Cari pekerjaan atau keahlian" aria-label="Cari pekerjaan">
+          <button type="button" class="fbtn" data-act="open-filter" aria-label="Filter"><span id="filterIc"></span><i class="fdot" id="fdot" hidden></i></button>
+        </form>
+        <div class="chips" id="chips"></div>
+        <div id="homeBody"></div>
+      </section>
+
+      <!-- Peta -->
+      <section id="v-map" class="view view-map">
+        <div id="map"></div>
+        <div class="map-top">
+          <button class="map-pill" data-act="open-location"><span id="mapPin"></span><b id="mapLocName">Pilih lokasi</b><span id="mapChev"></span></button>
+          <button class="map-round" data-act="locate" aria-label="Lokasi saya"><span id="mapGpsIc"></span></button>
         </div>
-        <div class="pill stat" title="Lowongan aktif"><span class="ico">●</span><b id="statActive">0</b><small>aktif</small></div>
-        <div class="pill stat" title="Kota tercakup"><span class="ico">◆</span><b id="statCities">0</b><small>kota</small></div>
-        <div class="pill stat" title="Arsip"><span class="ico">▣</span><b id="statArchive">0</b><small>arsip</small></div>
-        <button class="round" id="btnInfoTop" aria-label="Info data">i</button>
-      </div>
-
-      <form id="searchForm" class="search" autocomplete="off">
-        <input id="searchInput" type="search" inputmode="search" enterkeyhint="search"
-               placeholder="Cari kota atau daerah, mis. Balikpapan" aria-label="Cari kota atau daerah">
-        <button type="submit" class="go" aria-label="Cari">Cari</button>
-      </form>
-
-      <div class="hud-row wrap" id="statusRow">
-        <div class="pill wide" id="areaPill">
-          <span class="ico">📍</span>
-          <span><b id="areaTitle">Seluruh Indonesia</b><br><small id="areaSub">Belum ada lokasi dipilih</small></span>
+        <button class="map-here" data-act="search-here"><span id="mapHereIc"></span>Cari di area ini</button>
+        <div class="map-side">
+          <button class="map-round" data-act="zoom-in" aria-label="Perbesar"><span id="zIn"></span></button>
+          <button class="map-round" data-act="zoom-out" aria-label="Perkecil"><span id="zOut"></span></button>
         </div>
-        <button class="pill btn" id="btnFull" type="button">⤢ Peta Penuh</button>
-      </div>
+        <div class="map-note" id="mapNote" hidden></div>
+        <div class="map-cards" id="mapCards"></div>
+      </section>
 
-      <div class="chips" id="chips" role="tablist" aria-label="Filter kategori"></div>
-    </header>
+      <!-- Cocok untukmu -->
+      <section id="v-match" class="view"></section>
+      <!-- Tersimpan -->
+      <section id="v-saved" class="view"></section>
+      <!-- Tentang saya -->
+      <section id="v-me" class="view"></section>
+    </main>
 
-    <!-- Banner GPS -->
-    <div id="gpsBanner" class="banner" hidden>
-      <div class="banner-ico">➤</div>
-      <div class="banner-txt">
-        <b>Nyalakan GPS Anda:</b> aplikasi menampilkan lowongan terdekat dari posisi Anda. Lokasi hanya dipakai di perangkat ini.
-        <div class="banner-actions">
-          <button id="btnAllowGps" class="btn-green" type="button">Izinkan GPS</button>
-          <button id="btnCloseBanner" class="btn-x" type="button" aria-label="Tutup">✕</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Peta -->
-    <main id="map" aria-label="Peta lowongan"></main>
-
-    <!-- Tombol melayang -->
-    <div id="fabs">
-      <button class="pill btn dark" id="btnGps" type="button">◎ GPS Saya</button>
-      <button class="pill btn teal" id="btnScan" type="button">⌖ Pindai Sekitar Loker</button>
-    </div>
-    <div id="zoom">
-      <button class="round sq" id="zoomIn" aria-label="Perbesar">+</button>
-      <button class="round sq" id="zoomOut" aria-label="Perkecil">−</button>
-    </div>
-
-    <!-- Panel: daftar / tersimpan / info -->
-    <section id="panel" class="panel" hidden>
-      <div class="panel-head">
-        <h2 id="panelTitle">Daftar</h2>
-        <button class="round sm" id="panelClose" aria-label="Tutup panel">✕</button>
-      </div>
-      <div id="panelBody" class="panel-body"></div>
-    </section>
-
-    <!-- Detail lowongan -->
-    <section id="sheet" class="sheet" hidden aria-live="polite">
-      <div class="sheet-grab"></div>
-      <div id="sheetBody" class="sheet-body"></div>
-    </section>
-
-    <!-- Navigasi bawah -->
     <nav id="nav" aria-label="Navigasi utama">
-      <button data-tab="map" class="on"><i>⌖</i><span>Peta</span></button>
-      <button data-tab="list"><i>☰</i><span>Daftar</span><em id="badgeList" hidden>0</em></button>
-      <button data-tab="saved"><i>★</i><span>Simpan</span><em id="badgeSaved" hidden>0</em></button>
-      <button data-tab="info"><i>ⓘ</i><span>Info</span></button>
+      <button data-act="go" data-tab="home" class="on"><span data-ic="home"></span><em>Beranda</em></button>
+      <button data-act="go" data-tab="map"><span data-ic="map"></span><em>Peta</em></button>
+      <button class="fab" data-act="go" data-tab="match" aria-label="Cocok untukmu"><span data-ic="spark" data-size="28"></span></button>
+      <button data-act="go" data-tab="saved"><span data-ic="bookmark"></span><em>Simpan</em><b class="nbadge" id="savedBadge" hidden>0</b></button>
+      <button data-act="go" data-tab="me"><span data-ic="user"></span><em>Saya</em></button>
     </nav>
 
-    <div id="toast" role="status" hidden></div>
+    <div id="overlays"></div>
+    <div id="toast" role="status"></div>
   </div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/markercluster/leaflet.markercluster.js"></script>
-  <script src="app.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/native.js"></script>
+  <script src="js/sources.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
